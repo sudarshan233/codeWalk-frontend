@@ -1,0 +1,50 @@
+# Fixes what Biome can fix in the staged files, stages those fixes, and stops the commit
+# only for problems that need a person. Edits you did not stage are never staged for you.
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+unstaged=$(git diff --name-only)
+is_unstaged() { printf '%s\n' "$unstaged" | grep -qxF -- "$1"; }
+
+# Partly staged files (some edits staged, some not): remember how they look now,
+# so we can tell afterwards whether Biome changed them.
+before=""
+while IFS= read -r file; do
+  [ -n "$file" ] && is_unstaged "$file" && before="$before$(git hash-object -- "$file") $file
+"
+done <<EOF
+$staged
+EOF
+
+# Fix what Biome can fix safely: formatting, import order, safe lint fixes.
+biome_status=0
+bunx biome check --write --staged --no-errors-on-unmatched || biome_status=$?
+
+# Stage the fixes. A partly staged file that Biome changed is left for you to stage,
+# because staging it would also commit the edits you held back.
+skipped=""
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+  if ! is_unstaged "$file"; then
+    git add -- "$file"
+  elif ! printf '%s' "$before" | grep -qxF -- "$(git hash-object -- "$file") $file"; then
+    skipped="$skipped  $file
+"
+  fi
+done <<EOF
+$staged
+EOF
+
+status=$biome_status
+if [ -n "$skipped" ]; then
+  echo ""
+  echo "Biome fixed these files, but they also have edits you did not stage, so the fixes were not staged:"
+  printf '%s' "$skipped"
+  echo "Check them with 'git diff', stage what you want with 'git add', then commit again."
+  status=1
+fi
+if [ "$biome_status" -ne 0 ]; then
+  echo ""
+  echo "Biome found problems it cannot fix by itself (see above). Fix them by hand, then commit again."
+  echo "To fix everything Biome can fix in the whole repo: bun run lint:fix"
+fi
+exit "$status"
