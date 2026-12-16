@@ -1,0 +1,14 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"packageRules": [
+		{
+			"matchPackageNames": ["*"],
+			"enabled": false
+		},
+		{
+			"matchPackageNames": ["codewalk-api"],
+			"enabled": true,
+			"extractVersion": "^api-v(?<version>.+)$"
+		}
+	]
+}
