@@ -50,4 +50,10 @@ Makes a `.vsix` file you can install with **Extensions → … → Install from 
 
 ## API contract
 
-The typed backend client comes from the `codewalk-api` package, installed from a `codeWalk-backend` GitHub tag (`api-v*`). It is added once tag `api-v1.0.0` exists. Renovate then opens a pull request for every new contract version.
+The backend's types come from the `codewalk-api` package, installed from a `codeWalk-backend` GitHub tag:
+
+```json
+"codewalk-api": "github:sudarshan233/codeWalk-backend#api-v1.0.0"
+```
+
+`src/extension/api.ts` uses the `/health` response type from it, so `bun run typecheck` fails if the contract changes shape. It is only types, so nothing from it ends up in the bundle. Renovate opens a pull request for every new contract version.

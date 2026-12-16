@@ -19,6 +19,7 @@
         "@vscode/test-cli": "^0.0.15",
         "@vscode/test-electron": "^3.1.0",
         "@vscode/vsce": "^4.1.1",
+        "codewalk-api": "github:sudarshan233/codeWalk-backend#api-v1.0.0",
         "esbuild": "^0.28.2",
         "husky": "^9.1.7",
         "typescript": "^7.0.2",
@@ -355,6 +356,8 @@
     "cliui": ["cliui@9.0.1", "", { "dependencies": { "string-width": "^7.2.0", "strip-ansi": "^7.1.0", "wrap-ansi": "^9.0.0" } }, "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w=="],
 
     "cockatiel": ["cockatiel@3.2.1", "", {}, "sha512-gfrHV6ZPkquExvMh9IOkKsBzNDk6sDuZ6DdBGUBkvFnTCqCxzpuq48RySgP0AnaqQkw2zynOFj9yly6T1Q2G5Q=="],
+
+    "codewalk-api": ["codewalk-api@github:sudarshan233/codeWalk-backend#1c2ab8e", {}, "sudarshan233-codeWalk-backend-1c2ab8e", "sha512-Dmc5vHQ+UxCJLVimAWtFtZKeut4f7dbPq4tKOd6Bf25SP7qp5mxykJf76zuh8Hi0BThzx47lVTHYGuIOQNYUDA=="],
 
     "color-convert": ["color-convert@2.0.1", "", { "dependencies": { "color-name": "~1.1.4" } }, "sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ=="],
 
